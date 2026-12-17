@@ -19,10 +19,11 @@ The upstream project's README, including install and uninstall steps, is in
 | `src/AmtPtpDeviceSpiKm` | Built-in MacBook trackpads (SPI) | MIT |
 | `src/AmtPtpDeviceUniversalPkg` | Driver package / INF | upstream (see LICENSE.md) |
 | `src/AmtPtpDevice.Settings` | Settings app | upstream (see LICENSE.md) |
-| Code added by this fork | Magic Keyboard remapper and build tooling | MIT ([LICENSE-MagicAdapter.md](LICENSE-MagicAdapter.md)) |
+| Code added by this fork | Build tooling; Magic Keyboard remapper (planned) | MIT ([LICENSE-MagicAdapter.md](LICENSE-MagicAdapter.md)) |
 
 ## Building
 
 The drivers build with Visual Studio and the Windows Driver Kit on Windows (`AmtPtpDriver.sln`).
-Self-built drivers are unsigned: installing one requires test-signing mode on the PC.
+GitHub Actions builds them on every push (`.github/workflows/build-drivers.yml`) and uploads
+the results as artifacts. Self-built drivers are test-signed only: installing one requires test-signing mode on the PC.
 Signed packages are published on the upstream project's releases page.

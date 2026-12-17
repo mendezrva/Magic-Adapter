@@ -1,0 +1,33 @@
+name: Build drivers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # windows-2022 ships Visual Studio 2022 with the Windows Driver Kit.
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [x64, ARM64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build AmtPtpDriver.sln (Release|${{ matrix.platform }})
+        run: msbuild AmtPtpDriver.sln /m /restore /p:Configuration=Release /p:Platform=${{ matrix.platform }}
+
+      # Test-signed only: installing requires test-signing mode on the target PC.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drivers-${{ matrix.platform }}
+          path: build/
+          if-no-files-found: error
