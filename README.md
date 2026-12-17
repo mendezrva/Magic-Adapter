@@ -19,7 +19,39 @@ The upstream project's README, including install and uninstall steps, is in
 | `src/AmtPtpDeviceSpiKm` | Built-in MacBook trackpads (SPI) | MIT |
 | `src/AmtPtpDeviceUniversalPkg` | Driver package / INF | upstream (see LICENSE.md) |
 | `src/AmtPtpDevice.Settings` | Settings app | upstream (see LICENSE.md) |
-| Code added by this fork | Build tooling; Magic Keyboard remapper (planned) | MIT ([LICENSE-MagicAdapter.md](LICENSE-MagicAdapter.md)) |
+| `src/MagicKeyboardFilter`, `tests/` | Magic Keyboard key remapping filter (added by this fork) | MIT ([LICENSE-MagicAdapter.md](LICENSE-MagicAdapter.md)) |
+
+## Magic Keyboard remapping
+
+`src/MagicKeyboardFilter` is a small kernel filter driver that remaps keys on the **Magic Keyboard
+only**. Its extension INF binds by hardware ID to Apple's Magic Keyboard models (2015, 2021, 2024;
+Bluetooth and USB) and adds a filter on top of Windows' own keyboard driver, so a PC's built-in
+keyboard is never affected.
+
+What it does today:
+
+- **Swaps Command and Control**, so Cmd+C / Cmd+V / Cmd+Z / Cmd+A / Cmd+S work as on a Mac.
+  Ctrl on the Magic Keyboard becomes the Windows key. Option stays Alt.
+
+To turn the swap off, set the `REG_DWORD` value `SwapCommandControl` to `0` under the keyboard's
+`HKLM\SYSTEM\CurrentControlSet\Enum\<hardware path>\Device Parameters` key, then unplug and
+re-pair (or disable and re-enable the device).
+
+### Installing (test-signed build)
+
+1. Download the `drivers-x64` artifact from the latest *Build drivers* workflow run.
+2. In an administrator prompt, enable test signing and reboot: `bcdedit /set testsigning on`
+3. Install: `pnputil /add-driver MagicKeyboardFilter.inf /install`
+4. Re-pair the keyboard, or disable and re-enable it in Device Manager.
+
+To uninstall, run `pnputil /enum-drivers`, find `MagicKeyboardFilter.inf`, and run
+`pnputil /delete-driver oemNN.inf /uninstall`.
+
+### If the remapping does nothing
+
+The hardware IDs in `MagicKeyboardFilter.inf` are built from known Apple product IDs and have not
+been verified on every model. In Device Manager, open your Magic Keyboard under *Keyboards* →
+*Properties* → *Details* → *Hardware Ids* and check that one of those IDs is listed in the INF.
 
 ## Building
 

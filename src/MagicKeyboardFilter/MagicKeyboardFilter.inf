@@ -1,0 +1,141 @@
+; MagicKeyboardFilter.inf
+;
+; Extension INF: adds MagicKeyboardFilter as a device upper filter on the
+; Apple Magic Keyboard, below kbdclass, without replacing Windows' own
+; keyboard driver. Other keyboards are never matched.
+;
+; Hardware IDs cover Bluetooth (Apple's Bluetooth SIG vendor ID 0x004C) and
+; USB (vendor ID 0x05AC), for each HID top-level collection a keyboard may
+; expose. If the filter lands on a collection that is not the keyboard it
+; never receives a keyboard connect request and passes everything through.
+; Product IDs are from the Linux kernel's drivers/hid/hid-ids.h.
+;
+; Copyright (c) 2026 Mark Mendez. MIT License, see LICENSE-MagicAdapter.md.
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Extension
+ClassGuid   = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId = {183269E2-6775-4881-AB8E-F41DB233CFAD}
+Provider    = %ProviderName%
+CatalogFile = MagicKeyboardFilter.cat
+DriverVer   = ; set by stampinf at build time
+PnpLockdown = 1
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+MagicKeyboardFilter.sys = 1,,
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[ControlFlags]
+ExcludeFromSelect = *
+
+; AddFilter needs Windows 10 version 1903 (build 18362) or later.
+[Manufacturer]
+%ManufacturerName% = Devices, NT$ARCH$.10.0...18362
+
+[Devices.NT$ARCH$.10.0...18362]
+; Magic Keyboard (2015) (PID 0267)
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0267
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0267&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0267&Col02
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0267&Col03
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0267&MI_00
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0267&MI_00&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0267&MI_00&Col02
+; Magic Keyboard with Numeric Keypad (2015) (PID 026C)
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&026c
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&026c&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&026c&Col02
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&026c&Col03
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_026C&MI_00
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_026C&MI_00&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_026C&MI_00&Col02
+; Magic Keyboard (2021) (PID 029C)
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029c
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029c&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029c&Col02
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029c&Col03
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029C&MI_00
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029C&MI_00&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029C&MI_00&Col02
+; Magic Keyboard with Touch ID (2021) (PID 029A)
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029a
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029a&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029a&Col02
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029a&Col03
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029A&MI_00
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029A&MI_00&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029A&MI_00&Col02
+; Magic Keyboard with Touch ID and Numeric Keypad (2021) (PID 029F)
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029f
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029f&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029f&Col02
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&029f&Col03
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029F&MI_00
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029F&MI_00&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_029F&MI_00&Col02
+; Magic Keyboard (2024, USB-C) (PID 0320)
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0320
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0320&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0320&Col02
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0320&Col03
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0320&MI_00
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0320&MI_00&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0320&MI_00&Col02
+; Magic Keyboard with Touch ID (2024, USB-C) (PID 0321)
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0321
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0321&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0321&Col02
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0321&Col03
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0321&MI_00
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0321&MI_00&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0321&MI_00&Col02
+; Magic Keyboard with Touch ID and Numeric Keypad (2024, USB-C) (PID 0322)
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0322
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0322&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0322&Col02
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\{00001124-0000-1000-8000-00805f9b34fb}_VID&0001004c_PID&0322&Col03
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0322&MI_00
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0322&MI_00&Col01
+%MagicKeyboard.DeviceDesc% = MagicKeyboardFilter, HID\VID_05AC&PID_0322&MI_00&Col02
+
+[MagicKeyboardFilter.NT]
+CopyFiles = MagicKeyboardFilter_Payload
+
+[MagicKeyboardFilter_Payload]
+MagicKeyboardFilter.sys
+
+[MagicKeyboardFilter.NT.Services]
+AddService = MagicKeyboardFilter,, MagicKeyboardFilter_Service_Inst
+
+[MagicKeyboardFilter.NT.Filters]
+AddFilter = MagicKeyboardFilter,, MagicKeyboardFilter_Filter_Inst
+
+[MagicKeyboardFilter_Filter_Inst]
+FilterPosition = Upper
+
+[MagicKeyboardFilter_Service_Inst]
+DisplayName   = %MagicKeyboardFilter.SvcDesc%
+ServiceType   = 1 ; SERVICE_KERNEL_DRIVER
+StartType     = 3 ; SERVICE_DEMAND_START
+ErrorControl  = 1 ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\MagicKeyboardFilter.sys
+
+[MagicKeyboardFilter.NT.Wdf]
+KmdfService = MagicKeyboardFilter, MagicKeyboardFilter_wdfsect
+
+[MagicKeyboardFilter_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+ProviderName              = "Magic-Adapter"
+ManufacturerName          = "Magic-Adapter"
+DiskName                  = "Magic-Adapter Keyboard Filter Installation Disk"
+MagicKeyboard.DeviceDesc  = "Apple Magic Keyboard (Magic-Adapter key remapping)"
+MagicKeyboardFilter.SvcDesc = "Magic-Adapter Magic Keyboard Filter"
+

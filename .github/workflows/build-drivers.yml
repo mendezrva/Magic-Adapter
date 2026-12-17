@@ -10,6 +10,13 @@ permissions:
   contents: read
 
 jobs:
+  remap-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit-test the keyboard remap logic
+        run: cc -std=c17 -Wall -Wextra -Werror -o remap_test tests/remap_test.c && ./remap_test
+
   build:
     # windows-2022 ships Visual Studio 2022 with the Windows Driver Kit.
     runs-on: windows-2022
@@ -24,6 +31,9 @@ jobs:
 
       - name: Build AmtPtpDriver.sln (Release|${{ matrix.platform }})
         run: msbuild AmtPtpDriver.sln /m /restore /p:Configuration=Release /p:Platform=${{ matrix.platform }}
+
+      - name: Build MagicKeyboardFilter (Release|${{ matrix.platform }})
+        run: msbuild src\MagicKeyboardFilter\MagicKeyboardFilter.vcxproj /m /p:Configuration=Release /p:Platform=${{ matrix.platform }}
 
       # Test-signed only: installing requires test-signing mode on the target PC.
       - uses: actions/upload-artifact@v4
