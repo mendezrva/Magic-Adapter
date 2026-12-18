@@ -50,8 +50,11 @@ jobs:
         if: matrix.platform == 'x64'
         shell: pwsh
         run: |
-          $infverif = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\infverif.exe" |
+          $found = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10" -Recurse -Filter infverif.exe -ErrorAction SilentlyContinue
+          $found | ForEach-Object { Write-Host "found: $($_.FullName)" }
+          $infverif = $found | Where-Object { $_.Directory.Name -eq 'x64' } |
             Sort-Object FullName | Select-Object -Last 1
+          if (-not $infverif) { Write-Error 'No x64 infverif.exe in the WDK'; exit 1 }
           & $infverif.FullName /w /v build\MagicKeyboardFilter\x64\Release\MagicKeyboardFilter\MagicKeyboardFilter.inf
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
