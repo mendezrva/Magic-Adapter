@@ -28,7 +28,8 @@ jobs:
             extra: ''
           # The WDK's InfVerif and ApiValidator fail on this runner when
           # targeting ARM64 (missing x86\InfVerif.dll, ApiValidator exit 193),
-          # so skip them there; the x64 job still runs both.
+          # so skip them there. The x64 job runs ApiValidator; InfVerif is
+          # run separately below (it is broken on x64 as well).
           - platform: ARM64
             extra: /p:ApiValidator_Enable=false /p:EnableInfVerif=false
     steps:
@@ -41,6 +42,18 @@ jobs:
 
       - name: Build MagicKeyboardFilter (Release|${{ matrix.platform }})
         run: msbuild src\MagicKeyboardFilter\MagicKeyboardFilter.vcxproj /m /p:Configuration=Release /p:Platform=${{ matrix.platform }} ${{ matrix.extra }}
+
+      # The WDK's built-in InfVerif step cannot load x86\InfVerif.dll on this
+      # runner (it logs an error and moves on), so run the 64-bit tool on the
+      # stamped INF directly.
+      - name: Verify MagicKeyboardFilter.inf
+        if: matrix.platform == 'x64'
+        shell: pwsh
+        run: |
+          $infverif = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\infverif.exe" |
+            Sort-Object FullName | Select-Object -Last 1
+          & $infverif.FullName /w /v build\MagicKeyboardFilter\x64\Release\MagicKeyboardFilter\MagicKeyboardFilter.inf
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       # Test-signed only: installing requires test-signing mode on the target PC.
       - uses: actions/upload-artifact@v4

@@ -75,10 +75,10 @@
     <DebuggerFlavor>DbgengKernelDebugger</DebuggerFlavor>
     <OutDir>$(RepoRoot)build\$(ProjectName)\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(RepoRoot)intermediate\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
-    <!-- Run the WDK's code analysis (/analyze with the driver rules) on every
-         build; with /WX below, any finding fails the build. -->
+    <!-- Run code analysis (/analyze with the WDK's driver plugins) on every
+         build, with no rule set so every rule is on; with /WX below, any
+         finding fails the build. -->
     <RunCodeAnalysis>true</RunCodeAnalysis>
-    <CodeAnalysisRuleSet>DriverRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
