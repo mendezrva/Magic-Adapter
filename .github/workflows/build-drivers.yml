@@ -23,17 +23,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [x64, ARM64]
+        include:
+          - platform: x64
+            extra: ''
+          # The WDK's InfVerif and ApiValidator fail on this runner when
+          # targeting ARM64 (missing x86\InfVerif.dll, ApiValidator exit 193),
+          # so skip them there; the x64 job still runs both.
+          - platform: ARM64
+            extra: /p:ApiValidator_Enable=false /p:EnableInfVerif=false
     steps:
       - uses: actions/checkout@v4
 
       - uses: microsoft/setup-msbuild@v2
 
       - name: Build AmtPtpDriver.sln (Release|${{ matrix.platform }})
-        run: msbuild AmtPtpDriver.sln /m /restore /p:Configuration=Release /p:Platform=${{ matrix.platform }}
+        run: msbuild AmtPtpDriver.sln /m /restore /p:Configuration=Release /p:Platform=${{ matrix.platform }} ${{ matrix.extra }}
 
       - name: Build MagicKeyboardFilter (Release|${{ matrix.platform }})
-        run: msbuild src\MagicKeyboardFilter\MagicKeyboardFilter.vcxproj /m /p:Configuration=Release /p:Platform=${{ matrix.platform }}
+        run: msbuild src\MagicKeyboardFilter\MagicKeyboardFilter.vcxproj /m /p:Configuration=Release /p:Platform=${{ matrix.platform }} ${{ matrix.extra }}
 
       # Test-signed only: installing requires test-signing mode on the target PC.
       - uses: actions/upload-artifact@v4
