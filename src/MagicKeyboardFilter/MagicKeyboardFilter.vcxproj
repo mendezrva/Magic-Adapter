@@ -75,10 +75,16 @@
     <DebuggerFlavor>DbgengKernelDebugger</DebuggerFlavor>
     <OutDir>$(RepoRoot)build\$(ProjectName)\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(RepoRoot)intermediate\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <!-- Run the WDK's code analysis (/analyze with the driver rules) on every
+         build; with /WX below, any finding fails the build. -->
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+    <CodeAnalysisRuleSet>DriverRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
     </ClCompile>
     <DriverSign>
       <FileDigestAlgorithm>sha256</FileDigestAlgorithm>

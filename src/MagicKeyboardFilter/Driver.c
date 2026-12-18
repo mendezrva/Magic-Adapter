@@ -26,6 +26,9 @@ DRIVER_INITIALIZE DriverEntry;
 EVT_WDF_DRIVER_DEVICE_ADD MkfEvtDeviceAdd;
 EVT_WDF_IO_QUEUE_IO_INTERNAL_DEVICE_CONTROL MkfEvtInternalDeviceControl;
 
+static BOOLEAN MkfReadSwapSetting(_In_ WDFDEVICE Device);
+
+_IRQL_requires_max_(DISPATCH_LEVEL)
 static VOID MkfServiceCallback(
     _In_ PDEVICE_OBJECT DeviceObject,
     _In_ PKEYBOARD_INPUT_DATA InputDataStart,
@@ -35,6 +38,7 @@ static VOID MkfServiceCallback(
 #ifdef ALLOC_PRAGMA
 #pragma alloc_text(INIT, DriverEntry)
 #pragma alloc_text(PAGE, MkfEvtDeviceAdd)
+#pragma alloc_text(PAGE, MkfReadSwapSetting)
 #endif
 
 NTSTATUS
@@ -164,6 +168,7 @@ forward:
 }
 
 // Called by kbdhid at DISPATCH_LEVEL with a batch of key events.
+_IRQL_requires_max_(DISPATCH_LEVEL)
 static VOID
 MkfServiceCallback(
     _In_ PDEVICE_OBJECT DeviceObject,
